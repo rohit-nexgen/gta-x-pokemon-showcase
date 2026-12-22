@@ -56,9 +56,31 @@ Content is organized by category under `Content/GameStarter/` (Creatures, HeroSk
 - **Open world:** A landscape open-world map with volumetric clouds, real-time sky lighting, a weather manager, and destructible props.
 - **Distribution plan (blueprint only):** A written plan for macOS and Windows downloads plus optional browser Play Live via Pixel Streaming. It has not been provisioned.
 
+## Development progress
+
+Since December 21, 2026, development has followed a six-layer production workflow. Each layer moves through four gated stages: offline Blender asset work, headless Unreal import and setup, C++ gameplay wiring, and headless Metal play-in-editor (PIE) verification. A layer is only locked after its telemetry checks pass **and** a hard visual gate confirms the screenshots look right.
+
+| Layer | Scope | Status |
+|---|---|---|
+| **1. Core character feel and camera** | Locomotion for all 6 heroes (idle, walk, run, sprint, jump, land), controller feel, and third-person, over-shoulder, and first-person camera transitions | **Locked**, December 21, 2026, 9:45 PM ET |
+| **2. Combat and fighting animations** | Melee combos, dodge/dash cancels, hit reactions, hit-stop and VFX, and GAS superpower abilities with montage blending | **Locked**, December 22, 2026, 2:00 AM ET |
+| **3. Creature capture, companions, and wild AI** | Capture-orb throws and notifies, wild creature patrol/flee/aggro AI, proximity-only 3D stat popups, and companion assist | **Locked**, December 22, 2026, 3:13 AM ET |
+| **4. Vehicles, flying mounts, and Falcon 9 polish** | Stealth Jet landing gear, wheels, flaps, and thruster flames; grounded cars and helicopters; bird mounts with rider animations; Falcon 9 launch loop | **Locked**, December 22, 2026, 5:05 AM ET |
+| **5. Locker Room, per-character saves, and 3D spatial UI** | Boot-to-Locker-Room flow with visible hero stats, isolated per-character save files, 5-slot corner HUD inventory, slow-motion tactical menus, and 3D hub and map diorama polish | **In progress**, one visual fix remaining |
+| **6. World density, weather, destructibles, and performance** | Forest points of interest and biomes, dynamic weather, destructible props, audio/SFX, and macOS frame-rate polish | Planned |
+
+### Layer highlights
+
+- **Layer 1:** All 6 heroes load their own mesh and animation setup with all locomotion clips resolved. Sprint runs with a forward lean and full arm swing, jumps and landings are clean, footstep, takeoff, and land animation notifies fire in PIE, and the full camera cycle works, including a first-person view with the head hidden and no clipping.
+- **Layer 2:** A 3-hit combo, dodge dash cancel with invulnerability frames, automatic hit-stop, hit reactions, and an upper-body power cast while sprinting. After Rohit spotted hip-to-hand mesh tearing on combat poses, all 6 hero skins were re-skinned in Blender and re-imported with zero tearing. Placeholder sphere effects were replaced with real Niagara elemental hand-burst VFX, one per hero.
+- **Layer 3:** The full capture chain (throw, impact, pull, wobble, captured) across all capture-orb tiers, with real Niagara capture VFX and no placeholder orbs. Wild creatures show proximity tags only when nearby, and companions can be released, follow, and be recalled.
+- **Layer 4:** Stealth Jet takeoff with twin Niagara afterburner plumes, a ground car driving with Niagara exhaust boost flames, a helicopter hover with Niagara rotor-wash dust, a GlowOwl bird mount flying with the hero seated cleanly on its back and a wing trail, and a Falcon 9 liftoff with a Niagara launch plume and pad smoke instead of placeholder cones.
+
 ## Current status
 
-In active development. As of December 21, 2026, the open-world map, hero locomotion, starter creature spawns, the stealth jet on the runway, and the inventory menu were verified in headless play-in-editor screenshot passes.
+In active development. As of December 22, 2026, Layers 1 through 4 are locked.
+
+**Layer 5 is in progress.** Per-character save isolation is fixed, so each hero's creature roster is stored in its own save slot and no longer leaks between heroes. Three new Spatial UI Niagara accents are wired in: a locker pedestal aura, a hologram scan ring, and diorama beacon pulses. The final Layer 5 Metal PIE run passed all 26 of 26 telemetry checks with no engine log errors, and two UI fixes landed: a stray "CAPTURE CONFIRMED" toast from the save-isolation test was removed, and the compact HP bar was moved below the 5-slot hotbar. Five of the six visual-gate panels pass. The lock is on hold for one VFX issue: the diorama beacon pulse currently drips downward below the holographic map table instead of pulsing upward above the diorama. Once that is fixed and Panel 6 is re-verified, Layer 5 can be locked, followed by Layer 6.
 
 ## Source code
 
